@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="Logo.png" type="image/png">
+    <link rel="stylesheet" href="styles.css">
+    <title>Document</title>
+</head>
+<body>
+    <header class="topbar">
+        <div id="brand">
+            <img src="fotos/Logo.png" alt="logo" width="250" height="100">
+        </div>
+    </header>  
+    <div id="titulo_de_menu">Nuestra carta-digital</div>
+    <div class="menu-container">
+        <h2 id="nombrePlato"></h2>
+        <p id="precioPlato"></p>
+        <img id="imagenPlato" width="300">
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+<script>
+  // 1️⃣ Configuración
+  const firebaseConfig = {
+    apiKey: "AIzaSyB1Mpoo8X6JUOCC6FXnnlS3DzbMYobfwww",  // 👈 tu apiKey REAL aquí
+    authDomain: "victoria-s-food.firebaseapp.com",
+    databaseURL: "https://victoria-s-food-default-rtdb.firebaseio.com",
+    projectId: "victoria-s-food",
+    storageBucket: "victoria-s-food.firebasestorage.app",
+    messagingSenderId: "310411892395",
+    appId: "1:310411892395:web:816a790ca8105a469fc9ee"
+  };
+
+  // 2️⃣ AQUÍ VA initializeApp (justo aquí)
+  firebase.initializeApp(firebaseConfig);
+
+  console.log("Firebase iniciado");
+
+  // 3️⃣ Después recién usas la base de datos
+  const hoy = new Date()
+    .toLocaleDateString("es-ES", { weekday: "long" })
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+
+  firebase.database().ref("menu/" + hoy)
+    .once("value")
+    .then(snapshot => {
+      if (snapshot.exists()) {
+        const datos = snapshot.val();
+
+        document.getElementById("nombrePlato").innerText = datos.plato;
+        document.getElementById("precioPlato").innerText = "S/ " + datos.precio;
+        document.getElementById("imagenPlato").src = datos.imagen;
+      } else {
+        document.getElementById("nombrePlato").innerText = "No hay menú para hoy";
+      }
+    })
+    .catch(error => {
+      console.error("Error:", error);
+    });
+</script>
+
+</body>
+
+
+<script src="menu.js"></script>
+
+</html>

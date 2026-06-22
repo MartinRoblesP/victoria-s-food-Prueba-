@@ -1,0 +1,32 @@
+{
+  "menu": {
+    "lunes": {
+      "plato": "Arroz con pollo",
+      "precio": 12
+    },
+    "martes": {
+      "plato": "Lomo saltado",
+      "precio": 15
+    },
+    "miercoles": {
+      "plato": "Aji de gallina",
+      "precio": 14
+    },
+    "jueves": {
+      "plato": "Tallarin verde",
+      "precio": 13
+    },
+    "viernes": {
+      "plato": "Seco con frejoles",
+      "precio": 16
+    },
+    "sabado": {
+      "plato": "Pollo a la brasa",
+      "precio": 18
+    },
+    "domingo": {
+      "plato": "Ceviche",
+      "precio": 20
+    }
+  }
+}

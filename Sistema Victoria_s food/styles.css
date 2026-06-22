@@ -1,0 +1,181 @@
+/* ========= Base / General ========= */
+#brand{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* ✅ HACE QUE TODAS LAS IMÁGENES SE ADAPTEN A MÓVIL (RESPONSIVE) */
+img{
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ========= Hero ========= */
+#foto_principal{
+  content-visibility:auto;
+  contain-intrinsic-size: 3000px 1500px;
+  display:flex;
+  justify-content:center;
+  margin-top:30px;
+}
+
+/* ========= Menú ========= */
+.menu{
+  display:grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;                 /* ✅ Separación limpia entre botones */
+  margin-top:20px;
+  background:rgba(169, 11, 3, 0.962);
+  padding:20px;
+  justify-items:center;
+}
+
+/* ✅ ELIMINÉ REPETICIÓN: UN SOLO ESTILO PARA TODOS LOS LINKS DEL MENÚ */
+.menu a{
+  display:inline-flex;
+  width:fit-content;
+  color:white;
+  text-decoration:none;
+  background-color:brown;
+  border-radius:10px;
+  padding:10px;
+  font-family:'Lucida Sans';
+  border:2px solid;
+}
+
+/* ✅ UN SOLO HOVER CONSISTENTE PARA TODOS */
+.menu a:hover{
+  background-color: rgb(213, 123, 6);
+}
+
+/* ✅ ACCESIBILIDAD: Cuando navegas con TAB, se nota el foco */
+.menu a:focus-visible,
+#btnconocer:focus-visible{
+  outline: 3px solid rgb(213, 123, 6);
+  outline-offset: 3px;
+}
+
+/* ========= Texto / Título ========= */
+#invitar{
+  font-size:24px;
+  font-family:'Lucida Sans';
+  text-align:center;
+}
+
+/* ========= Sedes ========= */
+#contenedor_de_sedes{
+  content-visibility:auto;
+  contain-intrinsic-size: 3000px 2500px;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;              /* ✅ separación entre sedes */
+  align-items: start;
+}
+
+/* ========= Botón conocer ========= */
+#btnconocer{
+  display:block;
+  padding:20px;
+  border-radius:10px;
+  background-color:brown;
+  font-size:16px;
+  margin:30px auto 20px;
+  color:white;
+  text-decoration:none;
+  width:fit-content;
+}
+
+#btnconocer:hover{
+  background-color: rgb(213, 123, 6);
+}
+
+/* ========= Footer ========= */
+footer{
+  display:grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  justify-items:center;
+  padding: 24px 12px;         /* ✅ mejor legibilidad */
+}
+
+/* ✅ ARREGLADO: Antes “footer #contact span” no aplicaba bien */
+#contact, #Nosotros, #servicio_al_cliente{
+  font-family:'Lucida Sans';
+}
+
+/* ✅ Links del footer: más consistente */
+footer a{
+  color: inherit;
+  text-decoration: none;
+}
+
+footer a:hover{
+  text-decoration: underline;
+}
+
+
+
+/* ========= Cobertura ========= */
+#Titulo_Cobertura{
+  font-size:24px;
+  color: rgba(169, 11, 3, 0.962);
+  font-family:'Garamond';
+  text-align:center;
+  font-weight:bold;
+}
+
+/* ✅ Cambiado selector: si #zona es único, no necesitas .franja_zona #zona */
+#zona{
+  display:grid;
+  justify-items:center;
+  background-color: rgba(169, 11, 3, 0.962);
+  font-size:26px;
+  font-weight:bold;
+  font-family:"Garamond";
+  color:white;
+  width: min(50%, 900px);  /* ✅ responsive */
+  margin: 0 auto;          /* ✅ centrado real */
+}
+
+#titulo_de_menu{
+  display: grid;
+  justify-items:center;
+  font-family:'Garamond';
+  font-size: 50px;
+  font-weight:bold;
+  color:rgba(169, 11, 3, 0.962);
+}
+
+/*Solo para probar la visualizacion de los elementos con propiedad display*/
+#padre{
+  display:flex;
+}
+
+#hijo1{
+  width:30px;
+  background-color:red;
+}
+#hijo2{
+  width:200px;
+  background-color:rgb(27, 170, 99);
+}
+
+/* ========= Responsive ========= */
+@media (max-width: 900px){
+  .menu{
+    grid-template-columns: 1fr;   /* ✅ menú en columna para móvil */
+  }
+
+  #contenedor_de_sedes{
+    grid-template-columns: 1fr;   /* ✅ sedes una debajo de otra */
+  }
+
+  footer{
+    grid-template-columns: 1fr;   /* ✅ footer apilado en móvil */
+    justify-items: start;
+    text-align: left;
+  }
+}
+
